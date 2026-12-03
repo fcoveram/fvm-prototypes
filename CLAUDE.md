@@ -207,7 +207,8 @@ this", "ship it"):
    `README.md` **Prototypes** list — one bullet,
    `[<name>](https://prototypes.fvm.house/<name>/) — <one-line description>` — in the same
    commit, so the repo landing page lists every live prototype.
-4. Commit (end the message with the `Co-Authored-By` trailer), push, open a PR.
+4. Commit (end the message with the `Co-Authored-By` trailer), push, open a PR (end its
+   body with the "Generated with Claude Code" line — see below).
 5. Wait for the Vercel build check to pass, then merge to `main` (squash). The push to
    `main` is what publishes — Vercel rebuilds the monorepo and redeploys.
 6. Verify live: `curl -sIL https://prototypes.fvm.house/<name>/` → `HTTP 200`; the page
@@ -217,9 +218,13 @@ this", "ship it"):
 **Keep PRs and issues self-contained to this repo.** Their titles and bodies must **not
 mention other repositories or link to anything outside `fcoveram/fvm-prototypes`** — no
 links to other GitHub repos, no Figma / Flickr / external URLs. Describe each change purely
-in terms of this repo. (This overrides the default PR-body attribution: **omit** the
-"Generated with Claude Code" link from PR/issue bodies. The `Co-Authored-By` commit trailer
-is fine — it's not a link.)
+in terms of this repo.
+
+**The one exception is the AI attribution, which is required.** Be transparent that Claude
+made the changes: end every PR and issue body with the line
+`🤖 Generated with [Claude Code](https://claude.com/claude-code)`, and keep the
+`Co-Authored-By` trailer on commits. That link is the only outside link a PR or issue body
+may carry.
 
 ## Setup (one-time — done & live)
 - **Repo** `fcoveram/fvm-prototypes` = this folder. Keep all git scoped here with

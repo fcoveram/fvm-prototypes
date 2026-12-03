@@ -1,0 +1,29 @@
+/*
+ * The only styling `groupBy.isCollapsible` adds — in Gutenberg this would sit
+ * in `packages/dataviews/src/components/dataviews-layouts/grid/style.scss`,
+ * next to the existing `.dataviews-view-grid__group-header` rule.
+ *
+ * The button's look is entirely the Design System `Button`'s own. This only
+ * places it: packed at the start of the row instead of stretched across it.
+ */
+.dataviews-view-grid__group-header.is-collapsible {
+	display: flex;
+	justify-content: flex-start;
+	/* The group gap (the `Stack` around header and grid) already spaces the
+	   header from its items; the heading's own margin would double it. */
+	margin-block-end: 0;
+	/* Room for the button's focus ring — a focus width of offset plus a focus
+	   width of ring. The first header sits flush against the top of the
+	   layout's scroll area, which would otherwise clip it. Gutenberg trunk
+	   reserves the same kind of room above the grid's first row (#87691). */
+	padding-block: calc(2 * var(--wpds-border-width-focus));
+}
+
+/*
+ * A minimal button has no visible edge at rest, so what the eye aligns is its
+ * label. Pull the button back by its own inline padding so the label sits on
+ * the same line as the cards below it.
+ */
+.dataviews-view-grid__group-header.is-collapsible > button {
+	margin-inline-start: calc(-1 * var(--wpds-dimension-padding-md));
+}
