@@ -1,0 +1,26 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+}
+
+/*
+ * Popovers (the Source filter's list) render in a portal mounted on <body>.
+ * Without a font on <body> they would fall back to the browser default.
+ */
+body {
+	font-family: var(--wpds-typography-font-family-body);
+	font-size: var(--wpds-typography-font-size-md);
+	color: var(--wpds-color-foreground-content-neutral);
+}
+
+#root {
+	height: 100%;
+}

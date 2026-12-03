@@ -1,0 +1,133 @@
+/*
+ * Layout only: the stage the sidebar sits on, the sidebar's own box, and how
+ * its tab panels fill it. No DataViews or Design System component is
+ * restyled here, with the two exceptions flagged at the bottom.
+ *
+ * Everything inside the sidebar keeps 16px (`padding-lg`) from its sides.
+ */
+
+/* The sidebar sits in the middle of the screen, both ways. */
+.stage {
+	min-height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: var(--wpds-dimension-padding-3xl);
+	background: var(--wpds-color-background-surface-neutral-weak);
+}
+
+/*
+ * The inserter sidebar: 350px wide, 850px tall. The tabs keep their height
+ * and the active panel takes the rest.
+ */
+.inserter {
+	display: flex;
+	flex-direction: column;
+	width: 350px;
+	height: 850px;
+	/* The box keeps its size in a window too small for it; the page scrolls. */
+	flex-shrink: 0;
+	overflow: hidden;
+	/* The surface DataViews draws itself on, so tabs and content read as one. */
+	background: var(--wpds-color-background-surface-neutral-strong);
+	border: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neutral);
+}
+
+.inserter__tabs {
+	flex-shrink: 0;
+	border-block-end: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neutral);
+}
+
+/*
+ * DataViews fills its panel and scrolls its own layout area, so the search
+ * field and the filter stay pinned above the items, and the footer stays
+ * pinned below them.
+ */
+.inserter__panel {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Panels stay mounted; the inactive ones must still be hidden. */
+.inserter__panel[hidden] {
+	display: none;
+}
+
+.inserter__panel.is-placeholder {
+	padding: var(--wpds-dimension-padding-lg);
+}
+
+.library__controls {
+	padding: var(--wpds-dimension-padding-lg);
+}
+
+/*
+ * The footer, as the inserter's Media tab has it on trunk
+ * (`.block-editor-inserter__media-grid__footer`): it keeps its height under
+ * the scrolling items, with a divider above and 16px all round.
+ */
+.library__footer {
+	flex-shrink: 0;
+	padding: var(--wpds-dimension-padding-lg);
+	border-block-start: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neutral);
+}
+
+/* "1–8 of 32": quieter than the pager beside it, and never wrapping. */
+.library__range {
+	color: var(--wpds-color-foreground-content-neutral-weak);
+	white-space: nowrap;
+}
+
+/* Placement only, as the inserter does for the same button. */
+.inserter__footer-button {
+	width: 100%;
+	justify-content: center;
+}
+
+/*
+ * The preview is the item's image, or an empty gray block when it has none.
+ * Its height comes from its own aspect ratio; an image is cropped to it. The
+ * gray shows while an image loads. `surface-neutral-weak` is the gray surface
+ * token: `-strong`, which DataViews puts behind grid media, is white in the
+ * current theme.
+ */
+.library-preview {
+	display: block;
+	width: 100%;
+	object-fit: cover;
+	background: var(--wpds-color-background-surface-neutral-weak);
+}
+
+/*
+ * FLAGGED — the two places this prototype reaches into DataViews.
+ *
+ * 1. Preview heights.
+ *
+ * The grid draws every media box at one shared shape, read from
+ * `--wp-dataviews-media-aspect-ratio`. Setting that variable on the sidebar
+ * has no effect: the grid sets it inline on its own element (to `1/1` unless
+ * the view picks a preset ratio), precisely so an ancestor's value can't leak
+ * in. So it is set one level closer, on the card, to let each preview keep
+ * its own height. A real implementation would need DataViews to offer this —
+ * for example an `auto` option for `view.layout.aspectRatio`.
+ */
+.inserter .dataviews-view-grid__card {
+	--wp-dataviews-media-aspect-ratio: auto;
+}
+
+/*
+ * 2. Side spacing.
+ *
+ * DataViews keeps its content 24px (`padding-2xl`) from the sides, set on
+ * each of its own elements, with no option to change it. In a 350px sidebar
+ * the inserter's 16px is the better fit, so the three elements that carry the
+ * spacing are given `padding-lg` instead. A real implementation would need
+ * DataViews to expose its side spacing — for example as one custom property.
+ */
+.inserter .dataviews-view-grid,
+.inserter .dataviews-view-grid__group-header,
+.inserter .dataviews-no-results {
+	padding-inline: var(--wpds-dimension-padding-lg);
+}
